@@ -49,6 +49,11 @@ public:
         return Vec3(x * t, y * t, z * t);
     }
 
+    Vec3 operator/(double t) const
+    {
+        return Vec3(x / t, y / t, z / t);
+    }
+
     // Vec3 operator*(const Vec3 &other)
     // {
     //     return Vec3(x * other.x, y * other.y, z * other.z);
@@ -68,6 +73,11 @@ void writeColor(ostream &out, const Vec3 &obj)
     out << int(obj.getX() * 255.999) << " ";
     out << int(obj.getY() * 255.999) << " ";
     out << int(obj.getZ() * 255.999) << endl;
+}
+
+Vec3 unitVector(const Vec3 &obj)
+{
+    return obj / obj.length();
 }
 
 class Ray
@@ -90,7 +100,7 @@ public:
 
     Vec3 at(double t) const
     {
-        return origin + (direction * t);
+        return origin + (direction * t); // Forumal to find a point along the ray
     }
 };
 
@@ -122,18 +132,23 @@ int main()
     a->setPosition(0, 0, 0);
     Vec3 *b = new Vec3(0.1, 0.3, 1.0);
     Vec3 c = *a + *b;
+
     // ADDED: tests print to the terminal with cerr, so image.ppm stays clean
     cerr << "c = " << c << endl;              // expect 0.1 0.3 1
     cerr << "b * 2 = " << (*b * 2.0) << endl; // expect 0.2 0.6 2
     cerr << "b * b = " << (*b * *b) << endl;  // expect 0.01 0.09 1
     cerr << Vec3(3, 4, 0).length() << endl;   // expect 5
     cerr << Vec3(2, 2, 2).length() << endl;   // expect 3.4641
+
     Ray d(Vec3(0, 0, 0), Vec3(1, 0, 0));
     cerr << d.at(0) << endl; // expected 0 , 0 , 0
     Ray e(Vec3(1, 2, 3), Vec3(1, 0, 0));
     cerr << e.at(0) << endl;  // expected 1 , 2 , 3
     cerr << e.at(2) << endl;  // expected 3 , 2 , 3
     cerr << e.at(-1) << endl; // expected 0 , 2 , 3
+    // TEST: unitVectors
+    cerr << unitVector(d.getDirection()) << endl; // direction / length
+    cerr << "Unit Vector: " << unitVector(Vec3(3, 4, 0)) << " Length: " << unitVector(Vec3(3, 4, 0)).length() << endl;
 
     delete a;
     delete b;
