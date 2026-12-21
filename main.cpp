@@ -70,6 +70,30 @@ void writeColor(ostream &out, const Vec3 &obj)
     out << int(obj.getZ() * 255.999) << endl;
 }
 
+class Ray
+{
+private:
+    Vec3 origin;
+    Vec3 direction;
+
+public:
+    Ray()
+    {
+    }
+
+    Ray(const Vec3 &org, const Vec3 &dir) : origin(org), direction(dir)
+    {
+    }
+
+    Vec3 getOrigin() const { return origin; }
+    Vec3 getDirection() const { return direction; }
+
+    Vec3 at(double t) const
+    {
+        return origin + (direction * t);
+    }
+};
+
 int main()
 {
     // image height and width
@@ -104,6 +128,13 @@ int main()
     cerr << "b * b = " << (*b * *b) << endl;  // expect 0.01 0.09 1
     cerr << Vec3(3, 4, 0).length() << endl;   // expect 5
     cerr << Vec3(2, 2, 2).length() << endl;   // expect 3.4641
+    Ray d(Vec3(0, 0, 0), Vec3(1, 0, 0));
+    cerr << d.at(0) << endl; // expected 0 , 0 , 0
+    Ray e(Vec3(1, 2, 3), Vec3(1, 0, 0));
+    cerr << e.at(0) << endl;  // expected 1 , 2 , 3
+    cerr << e.at(2) << endl;  // expected 3 , 2 , 3
+    cerr << e.at(-1) << endl; // expected 0 , 2 , 3
+
     delete a;
     delete b;
 
